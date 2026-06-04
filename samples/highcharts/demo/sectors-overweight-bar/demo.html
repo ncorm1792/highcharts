@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Sectors overweight bar chart</title>
+    <style>
+        body {
+            font-family: -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+            margin: 24px;
+            color: #333;
+        }
+        #container {
+            max-width: 760px;
+            height: 360px;
+            margin: 0 auto;
+        }
+    </style>
+    <script src="https://code.highcharts.com/highcharts.js"></script>
+</head>
+<body>
+    <div id="container"></div>
+
+    <script>
+        const data = [
+            { name: 'Finance',                y: 19.77 },
+            { name: 'Electronic Technology',  y: 14.52 },
+            { name: 'Producer Manufacturing', y: 8.60 },
+            { name: 'Not Classified',         y: 6.18 },
+            { name: 'Communications',         y: 6.15 }
+        ];
+
+        // 1) Sort highest -> lowest
+        data.sort((a, b) => b.y - a.y);
+
+        Highcharts.chart('container', {
+            chart: {
+                type: 'bar'
+            },
+            title: {
+                text: 'Sectors with the largest overweight relative to the ' +
+                    'reference benchmark',
+                align: 'left',
+                style: { fontSize: '16px' }
+            },
+            subtitle: {
+                text: 'As of 31-Jan-2026',
+                align: 'left',
+                style: { color: '#999' }
+            },
+            legend: { enabled: false },
+            credits: { enabled: false },
+
+            xAxis: {
+                type: 'category',
+                reversed: true,          // biggest value at the TOP
+                lineWidth: 0,
+                tickWidth: 0,
+                labels: {
+                    useHTML: true,       // lay out name + value in columns
+                    align: 'left',
+                    reserveSpace: true,
+                    formatter: function () {
+                        const p = this.chart.series[0].points.find(
+                            pt => pt.name === this.value
+                        );
+                        const v = p ? p.y : 0;
+                        return `<div style="display:flex;` +
+                            `justify-content:space-between;width:280px">` +
+                            `<span style="font-weight:bold;color:#333">` +
+                            `${this.value}</span>` +
+                            `<span style="color:#2e9e1f;font-weight:bold">` +
+                            `+${v.toFixed(2)} %</span></div>`;
+                    }
+                }
+            },
+
+            yAxis: {
+                visible: false           // hide numeric axis + gridlines
+            },
+
+            plotOptions: {
+                series: {
+                    color: '#2e9e1f',
+                    pointPadding: 0.15,
+                    groupPadding: 0,
+                    borderRadius: 2,
+                    dataLabels: { enabled: false }
+                }
+            },
+
+            series: [{
+                name: 'Overweight',
+                data: data
+            }]
+        });
+    </script>
+</body>
+</html>
