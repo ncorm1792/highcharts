@@ -87,3 +87,8 @@ node_modules/
 /blob-report/
 /playwright/.cache/
 **/*.spec.*-snapshots/
+
+# Local environment variables (API keys, secrets)
+.env
+.env.*
+!.env.example
